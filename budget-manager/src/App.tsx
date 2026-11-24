@@ -15,6 +15,10 @@ function App() {
     { categoria: 'Transporte', quantidade: 200},
   ])
 
+  function addRow(row: typeof budgetData[number]) {
+    setBudgetData((currentData) => [...currentData, row])
+  }
+
   return (
     <main>
       <h1>Gerenciador de orçamento</h1>
