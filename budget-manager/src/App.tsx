@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import BudgetTable from "./components/BudgetTable"
+import BudgetForm from './components/BudgetForm';
 
 //import './App.css'
 
@@ -18,6 +19,7 @@ function App() {
     <main>
       <h1>Gerenciador de orçamento</h1>
       <BudgetTable budgetData={budgetData} />
+      <BudgetForm onAdd={addRow} />
     </main>
   )
 }
