@@ -19,6 +19,12 @@ function App() {
     setBudgetData((currentData) => [...currentData, row])
   }
 
+  function removeRow(indexToRemove: number) {
+        setBudgetData((currentData) =>
+            currentData.filter((_, index) => index !== indexToRemove),
+        )
+    }
+
   return (
     <main>
       <h1>Gerenciador de orçamento</h1>
