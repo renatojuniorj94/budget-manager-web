@@ -1,4 +1,7 @@
-function BudgetTable({ budgetData }: { budgetData: { categoria: string; quantidade: number }[] }) {
+function BudgetTable({ budgetData, onRemove }: {
+    budgetData: { categoria: string; quantidade: number }[];
+    onRemove: (index: number) => void;
+}) {
     return (
         <table>
             <thead>
