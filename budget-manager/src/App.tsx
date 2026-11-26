@@ -12,8 +12,8 @@ function App() {
   }
 
   const [budgetData, setBudgetData] = useState([
-    { categoria: 'Alimentação', quantidade: 500},
-    { categoria: 'Transporte', quantidade: 200},
+    { categoria: 'Alimentação', quantidade: 500 },
+    { categoria: 'Transporte', quantidade: 200 },
   ])
 
   function addRow(row: typeof budgetData[number]) {
@@ -21,10 +21,10 @@ function App() {
   }
 
   function removeRow(indexToRemove: number) {
-        setBudgetData((currentData) =>
-            currentData.filter((_, index) => index !== indexToRemove),
-        )
-    }
+    setBudgetData((currentData) =>
+      currentData.filter((_, index) => index !== indexToRemove),
+    )
+  }
 
   return (
     <main>
