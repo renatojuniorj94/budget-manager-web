@@ -15,6 +15,8 @@ function App() {
     { categoria: 'Alimentação', quantidade: 500 },
     { categoria: 'Transporte', quantidade: 200 },
   ])
+  //Mantendo mês em estado
+  const [periodo, setPeriodo] = useState('')
 
   function addRow(row: typeof budgetData[number]) {
     setBudgetData((currentData) => [...currentData, row])
