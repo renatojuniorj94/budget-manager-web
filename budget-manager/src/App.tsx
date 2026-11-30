@@ -7,8 +7,9 @@ import BudgetStatsDashboard from './components/BudgetStatsDashboard';
 
 function App() {
   interface budgetItem {
-    categoria: String;
+    categoria: string;
     quantidade: number;
+    data?: string;
   }
 
   const [budgetData, setBudgetData] = useState<budgetItem[]>([
