@@ -1,6 +1,18 @@
 import { useState, type FormEvent } from "react";
 
-function BudgetForm({ onAdd }: { onAdd: (budget: { categoria: string; quantidade: number }) => void }) {
+function BudgetForm({
+    onAdd,
+    periodo,
+    onPeriodoChange,
+}: {
+    onAdd: (budget: {
+        categoria: string,
+        quantidade: number,
+        data: string
+    }) => void
+    periodo: string
+    onPeriodoChange: (periodo: string) => void
+}) {
     const [categoria, setCategoria] = useState('')
     const [quantidade, setQuantidade] = useState('')
 
