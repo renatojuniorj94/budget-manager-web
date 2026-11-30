@@ -15,6 +15,7 @@ function BudgetForm({
 }) {
     const [categoria, setCategoria] = useState('')
     const [quantidade, setQuantidade] = useState('')
+    //const [periodo, setPeriodo] = useState('')
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
