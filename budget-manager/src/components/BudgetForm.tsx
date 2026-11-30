@@ -43,7 +43,14 @@ function BudgetForm({
                 type="number"
                 value={quantidade}
                 onChange={(event) => setQuantidade(event.target.value)}
-                placeholder="Quandtidade"
+                placeholder="Quantidade"
+            />
+
+            <input
+                type="month"
+                value={periodo}
+                onChange={(event) => onPeriodoChange(event.target.value)}
+                required
             />
 
             <button type="submit">Adicionar linha</button>
