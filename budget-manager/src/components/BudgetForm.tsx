@@ -28,6 +28,7 @@ function BudgetForm({
 
         setCategoria('')
         setQuantidade('')
+        //setPeriodo('')
     }
 
     return (
