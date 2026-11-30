@@ -11,7 +11,7 @@ function App() {
     quantidade: number;
   }
 
-  const [budgetData, setBudgetData] = useState([
+  const [budgetData, setBudgetData] = useState<budgetItem[]>([
     { categoria: 'Alimentação', quantidade: 500 },
     { categoria: 'Transporte', quantidade: 200 },
   ])
