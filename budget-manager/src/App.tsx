@@ -29,6 +29,9 @@ function App() {
     )
   }
 
+  //Filtrando os dados antes de enviá-los para os componentes
+  const dadosVisiveis = periodo ? budgetData.filter((linha) => linha.data?.startsWith(periodo)) : budgetData
+
   return (
     <main>
       <h1>Gerenciador de orçamento</h1>
