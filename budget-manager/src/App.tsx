@@ -35,9 +35,9 @@ function App() {
   return (
     <main>
       <h1>Gerenciador de orçamento</h1>
-      <BudgetTable budgetData={budgetData} onRemove={removeRow} />
-      <BudgetForm onAdd={addRow} />
-      <BudgetStatsDashboard budgetData={budgetData} />
+      <BudgetTable budgetData={dadosVisiveis} onRemove={removeRow} />
+      <BudgetForm onAdd={addRow} periodo={periodo} onPeriodoChange={setPeriodo} />
+      <BudgetStatsDashboard budgetData={dadosVisiveis} />
     </main>
   )
 }
