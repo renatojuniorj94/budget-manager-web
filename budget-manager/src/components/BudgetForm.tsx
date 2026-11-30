@@ -23,7 +23,8 @@ function BudgetForm({
         onAdd({
             categoria,
             quantidade: Number(quantidade),
-        }) 
+            data: periodo
+        })
 
         setCategoria('')
         setQuantidade('')
