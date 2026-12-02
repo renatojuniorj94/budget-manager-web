@@ -47,7 +47,7 @@ function BudgetForm({
             />
 
             <input
-                type="month"
+                type="date"
                 value={periodo}
                 onChange={(event) => onPeriodoChange(event.target.value)}
                 required
