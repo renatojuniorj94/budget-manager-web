@@ -9,7 +9,7 @@ function App() {
   interface budgetItem {
     categoria: string;
     quantidade: number;
-    data?: string;
+    data: string; // FORMATO: AAA-MM-DD
   }
 
   const [budgetData, setBudgetData] = useState<budgetItem[]>([
