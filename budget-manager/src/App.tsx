@@ -22,23 +22,23 @@ function App() {
   //Mantendo mês em estado
   const [periodo, setPeriodo] = useState('')
 
-  function addRow(row: typeof budgetData[number]) {
-    setBudgetData((currentData) => [...currentData, row])
+  function addRow(row: typeof dadosIniciais[number]) {
+    setDadosIniciais((currentData) => [...currentData, row])
   }
 
   function removeRow(indexToRemove: number) {
-    setBudgetData((currentData) =>
+    setDadosIniciais((currentData) =>
       currentData.filter((_, index) => index !== indexToRemove),
     )
   }
 
   //Filtrando os dados antes de enviá-los para os componentes
-  const dadosVisiveis = periodo ? budgetData.filter((linha) => linha.data?.startsWith(periodo)) : budgetData
+  const dadosVisiveis = periodo ? dadosIniciais.filter((linha) => linha.data?.startsWith(periodo)) : dadosIniciais
 
   return (
     <main>
       <h1>Gerenciador de orçamento</h1>
-      <BudgetTable budgetData={dadosVisiveis} onRemove={removeRow} />
+      <BudgetTable dadosDeOrçamentoInseridos={dadosVisiveis} onRemove={removeRow} />
       <BudgetForm onAdd={addRow} periodo={periodo} onPeriodoChange={setPeriodo} />
       <BudgetStatsDashboard budgetData={dadosVisiveis} />
     </main>
