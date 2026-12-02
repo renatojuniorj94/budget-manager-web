@@ -12,9 +12,12 @@ function App() {
     data: string; // FORMATO: AAA-MM-DD
   }
 
-  const [budgetData, setBudgetData] = useState<budgetItem[]>([
-    { categoria: 'Alimentação', quantidade: 500 },
-    { categoria: 'Transporte', quantidade: 200 },
+  //Selecionando a data de hoje
+  const hoje = new Date().toLocaleDateString('pt-br')
+
+  const [dadosIniciais, setDadosIniciais] = useState<budgetItem[]>([
+    { categoria: 'Alimentação', quantidade: 500, data: hoje },
+    { categoria: 'Transporte', quantidade: 200, data: hoje },
   ])
   //Mantendo mês em estado
   const [periodo, setPeriodo] = useState('')
