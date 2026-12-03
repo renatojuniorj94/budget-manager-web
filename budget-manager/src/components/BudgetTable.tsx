@@ -20,7 +20,7 @@ function BudgetTable({ dadosDeOrçamentoInseridos: budgetData, onRemove }: {
                 {budgetData.map((item: { categoria: string; quantidade: number; data: string }, index) => (
                     <tr key={`${item.categoria}-${index}`}>
                         <td>{item.categoria}</td>
-                        <td>{item.quantidade}</td>
+                        <td>R$ {item.quantidade}</td>
                         <td>{item.data}</td>
                         <td>
                             <button onClick={() => onRemove(index)}>
