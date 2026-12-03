@@ -11,7 +11,7 @@ function BudgetTable({ dadosDeOrçamentoInseridos: budgetData, onRemove }: {
             <thead>
                 <tr>
                     <th>Categoria</th>
-                    <th>Quantidade</th>
+                    <th>Valor</th>
                     <th>Data</th>
                 </tr>
             </thead>
