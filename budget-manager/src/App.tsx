@@ -2,6 +2,7 @@ import { useState } from 'react'
 import BudgetTable from "./components/BudgetTable"
 import BudgetForm from './components/BudgetForm';
 import BudgetStatsDashboard from './components/BudgetStatsDashboard';
+import BudgetFilter from './components/BudgetFilter';
 
 //import './App.css'
 
@@ -38,6 +39,7 @@ function App() {
   return (
     <main>
       <h1>Gerenciador de orçamento</h1>
+      <BudgetFilter />
       <BudgetTable dadosDeOrçamentoInseridos={dadosVisiveis} onRemove={removeRow} />
       <BudgetForm onAdd={addRow} periodo={periodo} onPeriodoChange={setPeriodo} />
       <BudgetStatsDashboard budgetData={dadosVisiveis} />
