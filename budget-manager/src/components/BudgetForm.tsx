@@ -8,6 +8,7 @@ function BudgetForm({
     onAdd: (budget: {
         categoria: string,
         quantidade: number,
+        tipo: string,
         data: string
     }) => void
     periodo: string
