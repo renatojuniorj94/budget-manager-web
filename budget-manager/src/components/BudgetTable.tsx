@@ -2,7 +2,8 @@ function BudgetTable({ dadosDeOrçamentoInseridos: budgetData, onRemove }: {
     dadosDeOrçamentoInseridos: {
         categoria: string;
         quantidade: number;
-        data: string
+        tipo: string;
+        data: string;
     }[];
     onRemove: (index: number) => void;
 }) {
@@ -11,17 +12,19 @@ function BudgetTable({ dadosDeOrçamentoInseridos: budgetData, onRemove }: {
             <thead>
                 <tr>
                     <th>Categoria</th>
-                    <th>Valor</th>
+                    <th>Tipo</th>
                     <th>Data</th>
+                    <th>Valor</th>
                 </tr>
             </thead>
 
             <tbody>
-                {budgetData.map((item: { categoria: string; quantidade: number; data: string }, index) => (
+                {budgetData.map((item: { categoria: string; quantidade: number; tipo: string; data: string }, index) => (
                     <tr key={`${item.categoria}-${index}`}>
                         <td>{item.categoria}</td>
-                        <td>R$ {item.quantidade}</td>
+                        <td>{item.tipo}</td>
                         <td>{item.data}</td>
+                        <td>R$ {item.quantidade}</td>
                         <td>
                             <button onClick={() => onRemove(index)}>
                                 Remover linha
