@@ -33,25 +33,34 @@ function BudgetForm({
 
     return (
         <form onSubmit={handleSubmit}>
-            <input
-                value={categoria}
-                onChange={(event) => setCategoria(event.target.value)}
-                placeholder="Categoria"
-            />
+            <label htmlFor="">
+                Categoria
+                <input
+                    value={categoria}
+                    onChange={(event) => setCategoria(event.target.value)}
+                    placeholder="Ex: Alimentação"
+                    required
+                />
+            </label>
 
-            <input
-                type="number"
-                value={quantidade}
-                onChange={(event) => setQuantidade(event.target.value)}
-                placeholder="Quantidade"
-            />
+            <label htmlFor="">
+                Valor
+                <input
+                    type="number"
+                    value={quantidade}
+                    onChange={(event) => setQuantidade(event.target.value)}
+                    placeholder="0,00"
+                    required
+                />
+            </label>
 
-            <input
-                type="date"
-                value={periodo}
-                onChange={(event) => onPeriodoChange(event.target.value)}
-                required
-            />
+            <label htmlFor="">
+                Tipo
+                <select name="" id="">
+                    <option>Gasto</option>
+                    <option>Receita</option>
+                </select>
+            </label>
 
             <button type="submit">Adicionar linha</button>
         </form>
