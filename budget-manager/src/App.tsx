@@ -10,6 +10,7 @@ function App() {
   interface budgetItem {
     categoria: string;
     quantidade: number;
+    tipo: string;
     data: string; // FORMATO: AAA-MM-DD
   }
 
@@ -17,8 +18,8 @@ function App() {
   const hoje = new Date().toLocaleDateString('pt-br')
 
   const [dadosIniciais, setDadosIniciais] = useState<budgetItem[]>([
-    { categoria: 'Alimentação', quantidade: 500, data: hoje },
-    { categoria: 'Transporte', quantidade: 200, data: hoje },
+    { categoria: 'Alimentação', quantidade: 500, tipo: 'Gasto', data: hoje },
+    { categoria: 'Transporte', quantidade: 200, tipo: 'Gasto', data: hoje },
   ])
   //Mantendo mês em estado
   const [periodo, setPeriodo] = useState('')
