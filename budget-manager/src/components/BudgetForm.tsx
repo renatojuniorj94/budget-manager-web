@@ -24,6 +24,7 @@ function BudgetForm({
         onAdd({
             categoria,
             quantidade: Number(quantidade),
+            tipo: '',
             data: periodo
         })
 
