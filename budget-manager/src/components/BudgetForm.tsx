@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 function BudgetForm({
     onAdd,
     periodo,
-    onPeriodoChange,
+    //onPeriodoChange,
 }: {
     onAdd: (budget: {
         categoria: string,
