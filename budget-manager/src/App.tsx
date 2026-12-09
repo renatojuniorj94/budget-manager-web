@@ -8,7 +8,7 @@ import BudgetFilter from './components/BudgetFilter';
 //import './App.css'
 
 function App() {
-  interface budgetItem {
+  interface ItemOrcamento {
     categoria: string;
     quantidade: number;
     tipo: string;
@@ -16,36 +16,53 @@ function App() {
   }
 
   //Selecionando a data de hoje
-  const hoje = new Date().toLocaleDateString('pt-br')
+  const dataDeHoje = new Date()
+  const dataHoje = `${dataDeHoje.getFullYear()}-${String(dataDeHoje.getMonth() + 1).padStart(2, '0')}-${String(dataDeHoje.getDate()).padStart(2, '0')}`
 
-  const [dadosIniciais, setDadosIniciais] = useState<budgetItem[]>([
-    { categoria: 'Alimentação', quantidade: 500, tipo: 'Gasto', data: hoje },
-    { categoria: 'Transporte', quantidade: 200, tipo: 'Gasto', data: hoje },
+  const [dadosIniciais, setDadosIniciais] = useState<ItemOrcamento[]>([
+    { categoria: 'Alimentação', quantidade: 500, tipo: 'Gasto', data: dataHoje },
+    { categoria: 'Transporte', quantidade: 200, tipo: 'Gasto', data: dataHoje },
   ])
-  //Mantendo mês em estado
-  const [periodo, setPeriodo] = useState('')
+  const [dataInicialFiltro, setDataInicialFiltro] = useState('');
+  const [dataFinalFiltro, setDataFinalFiltro] = useState('')
 
-  function addRow(row: typeof dadosIniciais[number]) {
-    setDadosIniciais((currentData) => [...currentData, row])
+  function filtrarPorPeriodo(dataInicial: string, dataFinal: string) {
+    setDataInicialFiltro(dataInicial)
+    setDataFinalFiltro(dataFinal)
   }
 
-  function removeRow(indexToRemove: number) {
-    setDadosIniciais((currentData) =>
-      currentData.filter((_, index) => index !== indexToRemove),
+  function adicionarLinha(novaLinha: typeof dadosIniciais[number]) {
+    setDadosIniciais((dadosAtuais) => [...dadosAtuais, novaLinha])
+  }
+
+  function removerLinha(linhaParaRemover: ItemOrcamento) {
+    setDadosIniciais((dadosAtuais) =>
+      dadosAtuais.filter((linha) => linha !== linhaParaRemover),
     )
   }
 
-  //Filtrando os dados antes de enviá-los para os componentes
-  const dadosVisiveis = periodo ? dadosIniciais.filter((linha) => linha.data?.startsWith(periodo)) : dadosIniciais
+  const intervaloInvalido = Boolean(dataInicialFiltro && dataFinalFiltro && dataFinalFiltro < dataInicialFiltro)
+  const intervaloSelecionado = Boolean(dataInicialFiltro && dataFinalFiltro)
+  const dadosFiltrados = intervaloInvalido
+    ? []
+    : intervaloSelecionado
+      ? dadosIniciais.filter((linha) => linha.data >= dataInicialFiltro && linha.data <= dataFinalFiltro)
+      : dadosIniciais;
 
   return (
     <main>
       <h1>Gerenciador de orçamento</h1>
       {/* <BudgetHeader /> */}
-      <BudgetFilter />
-      <BudgetTable dadosDeOrçamentoInseridos={dadosVisiveis} onRemove={removeRow} />
-      <BudgetForm onAdd={addRow} periodo={periodo} onPeriodoChange={setPeriodo} />
-      <BudgetStatsDashboard budgetData={dadosVisiveis} />
+      <BudgetFilter aoFiltrar={filtrarPorPeriodo}/>
+      {intervaloInvalido ? (
+        <p role="alert">Período inválido</p>
+      ) : intervaloSelecionado && dadosFiltrados.length === 0 ? (
+        <p>Nenhuma linha encontrada para este período.</p>
+      ) : (
+        <BudgetTable dadosDeOrçamentoInseridos={dadosFiltrados} aoRemover={removerLinha} />
+      )}
+      <BudgetForm onAdd={adicionarLinha} periodo={dataInicialFiltro} onPeriodoChange={setDataInicialFiltro} />
+      <BudgetStatsDashboard budgetData={dadosFiltrados} />
     </main>
   )
 }
