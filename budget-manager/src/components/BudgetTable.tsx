@@ -1,4 +1,4 @@
-function BudgetTable({ dadosDeOrçamentoInseridos: budgetData, onRemove }: {
+function BudgetTable({ dadosDeOrçamentoInseridos: dadosOrcamento, aoRemover }: {
     dadosDeOrçamentoInseridos: {
         categoria: string;
         quantidade: number;
