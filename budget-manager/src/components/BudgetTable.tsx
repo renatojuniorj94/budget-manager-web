@@ -39,7 +39,7 @@ function BudgetTable({ dadosDeOrçamentoInseridos: dadosOrcamento, aoRemover }: 
                             : `+ R$ ${linha.quantidade}`}</td>
                         <td>
                             <button onClick={() => aoRemover(linha)}>
-                                Remover linha
+                                Remover
                             </button>
                         </td>
                     </tr>
