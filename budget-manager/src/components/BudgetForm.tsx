@@ -60,12 +60,12 @@ function BudgetForm({
 
             <label htmlFor="">
                 Tipo
-                    <select
-                        value={tipo}
-                        onChange={(event) => setTipo(event.target.value)}>
-                        <option>Gasto</option>
-                        <option>Receita</option>
-                    </select>
+                <select
+                    value={tipo}
+                    onChange={(event) => setTipo(event.target.value)}>
+                    <option>Gasto</option>
+                    <option>Receita</option>
+                </select>
             </label>
 
             <button type="submit">+ Adicionar linha</button>
