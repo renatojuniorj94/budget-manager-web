@@ -13,7 +13,8 @@ function BudgetForm({
     periodo: string
     onPeriodoChange: (periodo: string) => void
 }) {
-    const hoje = new Date().toLocaleDateString('pt-br')
+    const dataAtual = new Date()
+    const hoje = `${dataAtual.getFullYear()}-${String(dataAtual.getMonth() + 1).padStart(2, '0')}-${String(dataAtual.getDate()).padStart(2, '0')}`
     const [categoria, setCategoria] = useState('')
     const [tipo, setTipo] = useState('Gasto')
     const [quantidade, setQuantidade] = useState('')
