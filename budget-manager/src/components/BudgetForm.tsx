@@ -2,7 +2,6 @@ import { useState, type FormEvent } from "react";
 
 function BudgetForm({
     onAdd,
-    periodo,
     //onPeriodoChange,
 }: {
     onAdd: (budget: {
@@ -14,9 +13,11 @@ function BudgetForm({
     periodo: string
     onPeriodoChange: (periodo: string) => void
 }) {
+    const hoje = new Date().toLocaleDateString('pt-br')
     const [categoria, setCategoria] = useState('')
+    const [tipo, setTipo] = useState('Gasto')
     const [quantidade, setQuantidade] = useState('')
-    //const [periodo, setPeriodo] = useState('')
+    const [tempo] = useState(hoje)
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
@@ -24,13 +25,9 @@ function BudgetForm({
         onAdd({
             categoria,
             quantidade: Number(quantidade),
-            tipo: '',
-            data: periodo
+            tipo: tipo,
+            data: tempo
         })
-
-        setCategoria('')
-        setQuantidade('')
-        //setPeriodo('')
     }
 
     return (
@@ -58,10 +55,12 @@ function BudgetForm({
 
             <label htmlFor="">
                 Tipo
-                <select name="" id="">
-                    <option>Gasto</option>
-                    <option>Receita</option>
-                </select>
+                    <select
+                        value={tipo}
+                        onChange={(event) => setTipo(event.target.value)}>
+                        <option>Gasto</option>
+                        <option>Receita</option>
+                    </select>
             </label>
 
             <button type="submit">Adicionar linha</button>
