@@ -1,10 +1,13 @@
 type BudgetStatsDashboardProps = {
-    budgetData: {quantidade: number}[];
+    budgetData: {quantidade: number, tipo: string}[];
 }
 
 function BudgetStatsDashboard({ budgetData }: BudgetStatsDashboardProps ) {
     const total = budgetData.reduce(
-        (sum, item) => sum + item.quantidade, 0,
+        (sum, item) => item.tipo === 'Receita'
+            ? sum + item.quantidade
+            : sum - item.quantidade,
+        0
     )
 
     return (
