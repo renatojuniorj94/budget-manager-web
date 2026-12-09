@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 
 function BudgetForm({
-    onAdd,
+    onAdd: aoAdicionar,
     //onPeriodoChange,
 }: {
     onAdd: (budget: {
@@ -22,7 +22,7 @@ function BudgetForm({
     function lidarComEnvio(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
 
-        onAdd({
+        aoAdicionar({
             categoria,
             quantidade: Number(quantidade),
             tipo: tipo,
