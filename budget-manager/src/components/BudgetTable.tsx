@@ -24,7 +24,9 @@ function BudgetTable({ dadosDeOrçamentoInseridos: budgetData, onRemove }: {
                         <td>{item.categoria}</td>
                         <td>{item.tipo}</td>
                         <td>{item.data}</td>
-                        <td>R$ {item.quantidade}</td>
+                        <td>{item.tipo === 'Gasto'
+                            ? `- R$ ${item.quantidade}`
+                            : `+ R$ ${item.quantidade}`}</td>
                         <td>
                             <button onClick={() => onRemove(index)}>
                                 Remover linha
