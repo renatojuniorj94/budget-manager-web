@@ -2,7 +2,9 @@ function BudgetFilter() {
     return (
         <label htmlFor="">
             Filtrar por mês
-            <input type="month" />            
+            <input type="date" />
+            Até
+            <input type="date" />
         </label>
     )
 }
