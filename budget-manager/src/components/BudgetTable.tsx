@@ -29,16 +29,16 @@ function BudgetTable({ dadosDeOrçamentoInseridos: dadosOrcamento, aoRemover }: 
             </thead>
 
             <tbody>
-                {budgetData.map((item: { categoria: string; quantidade: number; tipo: string; data: string }, index) => (
-                    <tr key={`${item.categoria}-${index}`}>
-                        <td>{item.categoria}</td>
-                        <td>{item.tipo}</td>
-                        <td>{item.data}</td>
-                        <td>{item.tipo === 'Gasto'
-                            ? `- R$ ${item.quantidade}`
-                            : `+ R$ ${item.quantidade}`}</td>
+                {dadosOrcamento.map((linha, indice) => (
+                    <tr key={`${linha.categoria}-${indice}`}>
+                        <td>{linha.categoria}</td>
+                        <td>{linha.tipo}</td>
+                        <td>{formatarData(linha.data)}</td>
+                        <td>{linha.tipo === 'Gasto'
+                            ? `- R$ ${linha.quantidade}`
+                            : `+ R$ ${linha.quantidade}`}</td>
                         <td>
-                            <button onClick={() => onRemove(index)}>
+                            <button onClick={() => aoRemover(linha)}>
                                 Remover linha
                             </button>
                         </td>
