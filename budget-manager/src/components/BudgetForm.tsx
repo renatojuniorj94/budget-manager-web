@@ -19,7 +19,7 @@ function BudgetForm({
     const [quantidade, setQuantidade] = useState('')
     const [tempo] = useState(hoje)
 
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    function lidarComEnvio(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
 
         onAdd({
@@ -28,10 +28,14 @@ function BudgetForm({
             tipo: tipo,
             data: tempo
         })
+
+        //Limpas os campos de input após o submit
+        setCategoria('')
+        setQuantidade('')
     }
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={lidarComEnvio}>
             <label htmlFor="">
                 Categoria
                 <input
