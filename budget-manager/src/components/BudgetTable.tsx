@@ -12,6 +12,11 @@ function BudgetTable({ dadosDeOrçamentoInseridos: dadosOrcamento, aoRemover }: 
         data: string;
     }) => void;
 }) {
+    function formatarData(dataIso: string) {
+        const [ano, mes, dia] = dataIso.split('-').map(Number)
+        return new Date(ano, mes - 1, dia).toLocaleDateString('pt-BR')
+    }
+
     return (
         <table>
             <thead>
