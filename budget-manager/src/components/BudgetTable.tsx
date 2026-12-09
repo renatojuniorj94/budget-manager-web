@@ -5,7 +5,12 @@ function BudgetTable({ dadosDeOrçamentoInseridos: dadosOrcamento, aoRemover }: 
         tipo: string;
         data: string;
     }[];
-    onRemove: (index: number) => void;
+    aoRemover: (linha: {
+        categoria: string;
+        quantidade: number;
+        tipo: string;
+        data: string;
+    }) => void;
 }) {
     return (
         <table>
