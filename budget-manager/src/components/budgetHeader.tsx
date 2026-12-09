@@ -1,5 +1,7 @@
-function BudgetHeader(param: void){
-    <button>⇩ Exportar Resumo</button>
+function BudgetHeader(){
+    return (
+        <button>⇩ Exportar Resumo</button>
+    )
 }
 
 export default BudgetHeader;
