@@ -67,7 +67,7 @@ function BudgetForm({
                     </select>
             </label>
 
-            <button type="submit">Adicionar linha</button>
+            <button type="submit">+ Adicionar linha</button>
         </form>
     )
 }
