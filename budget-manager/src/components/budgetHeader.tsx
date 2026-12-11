@@ -1,6 +1,6 @@
 function BudgetHeader(){
     return (
-        <button>⇩ Exportar Resumo</button>
+        <button type="button" onClick={() => window.print()}>⇩ Exportar Resumo</button>
     )
 }
 
