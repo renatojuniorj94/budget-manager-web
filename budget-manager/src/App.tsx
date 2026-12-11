@@ -1,5 +1,5 @@
 import { useState } from 'react'
-/* import BudgetHeader from"./components/budgetHeader" */
+import BudgetHeader from"./components/budgetHeader"
 import BudgetTable from "./components/BudgetTable"
 import BudgetForm from './components/BudgetForm';
 import BudgetStatsDashboard from './components/BudgetStatsDashboard';
@@ -53,7 +53,7 @@ function App() {
   return (
     <main>
       <h1>Gerenciador de orçamento</h1>
-      {/* <BudgetHeader /> */}
+      <BudgetHeader />
       <BudgetFilter aoFiltrar={filtrarPorPeriodo}/>
       {intervaloInvalido ? (
         <p role="alert">Período inválido</p>
