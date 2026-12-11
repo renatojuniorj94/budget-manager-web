@@ -6,6 +6,7 @@ import BudgetStatsDashboard from './components/BudgetStatsDashboard';
 import BudgetFilter from './components/BudgetFilter';
 
 //import './App.css'
+import './style/impressora.css';
 
 function App() {
   interface ItemOrcamento {
