@@ -1,0 +1,37 @@
+@charset "UTF-8";
+
+.sidebar {
+    background: #171a24;
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    width: 248px;
+}
+
+.logomarca {
+    color: white;
+}
+
+nav {
+    display: grid;
+    gap: 8px;
+    margin: 65px 0px 130px;
+}
+
+nav a {
+    color: #a6aab8;
+}
+
+footer {
+    display: grid;
+    gap: 5px;
+}
+
+footer p strong {
+    color: white;
+}
+
+footer p small, span {
+    color: #a6aab8;
+}
+
