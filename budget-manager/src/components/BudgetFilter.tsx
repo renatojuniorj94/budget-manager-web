@@ -13,19 +13,25 @@ function BudgetFilter({ aoFiltrar }: PropriedadesDoFiltro) {
         aoFiltrar(dataInicio, dataFim)
     }
     return (
-        <form onSubmit={lidarComEnvio} >
-            <label htmlFor="">
-                <input
-                    type="date"
-                    value={dataInicio}
-                    onChange={(event) => setDataInicio(event.target.value)} required
-                /> Até <input
-                    type="date"
-                    value={dataFim}
-                    onChange={(event) => setDataFim(event.target.value)} required />
-                <button type="submit">Filtrar período</button>
-            </label>
-        </form>
+        <>
+            <div>
+                <h2>Orçamento</h2>
+                <small>Gerencie suas despesas e receitas</small>
+            </div>
+            <form onSubmit={lidarComEnvio} >
+                <label htmlFor="">
+                    <input
+                        type="date"
+                        value={dataInicio}
+                        onChange={(event) => setDataInicio(event.target.value)} required
+                    /> Até <input
+                        type="date"
+                        value={dataFim}
+                        onChange={(event) => setDataFim(event.target.value)} required />
+                    <button type="submit">Filtrar período</button>
+                </label>
+            </form>
+        </>
     )
 }
 
