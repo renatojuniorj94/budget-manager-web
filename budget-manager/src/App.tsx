@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import SideMenu from './components/SideMenu';
 import BudgetHeader from './components/budgetHeader';
 import BudgetTable from "./components/BudgetTable"
 import BudgetForm from './components/BudgetForm';
@@ -52,6 +53,7 @@ function App() {
 
   return (
     <main>
+      <SideMenu />
       <BudgetHeader />
       <BudgetFilter aoFiltrar={filtrarPorPeriodo}/>
       {intervaloInvalido ? (
