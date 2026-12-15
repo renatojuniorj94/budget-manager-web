@@ -31,7 +31,10 @@ nav a {
 footer {
     display: grid;
     gap: 5px;
-    background-color: palevioletred;
+    padding: 17px 15px;
+    background-color: #242837;
+    border: 1px solid #343849;
+    border-radius: 10px;
 }
 
 footer p strong {
