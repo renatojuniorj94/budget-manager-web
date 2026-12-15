@@ -3,7 +3,7 @@
 /* Estilo para impressão */
 @media print {
 
-    input, select, label, button {
+    input, select, label, button, .sidebar {
         display: none !important;
     }
 
