@@ -6,3 +6,8 @@
 h1, p {
     grid-column: 3 / span 4;
 }
+
+.export {
+    grid-column: 9 / span 1;
+    background-color: #6044C7;
+}
