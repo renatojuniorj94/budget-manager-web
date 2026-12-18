@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import SideMenu from './components/SideMenu';
-import BudgetHeader from './components/budgetHeader';
+import BudgetHeader from './components/BudgetHeader';
 import BudgetTable from "./components/BudgetTable"
 import BudgetForm from './components/BudgetForm';
 import BudgetStatsDashboard from './components/BudgetStatsDashboard';
@@ -52,19 +52,22 @@ function App() {
       : dadosIniciais;
 
   return (
+    
     <main>
       <SideMenu />
-      <BudgetHeader />
-      <BudgetFilter aoFiltrar={filtrarPorPeriodo}/>
-      {intervaloInvalido ? (
-        <p role="alert">Período inválido</p>
-      ) : intervaloSelecionado && dadosFiltrados.length === 0 ? (
-        <p>Nenhuma linha encontrada para este período.</p>
-      ) : (
-        <BudgetTable dadosDeOrçamentoInseridos={dadosFiltrados} aoRemover={removerLinha} />
-      )}
-      <BudgetForm onAdd={adicionarLinha} periodo={dataInicialFiltro} onPeriodoChange={setDataInicialFiltro} />
-      <BudgetStatsDashboard budgetData={dadosFiltrados} />
+      <section className="conteudo-principal">
+        <BudgetHeader />
+        <BudgetFilter aoFiltrar={filtrarPorPeriodo}/>
+        {intervaloInvalido ? (
+          <p role="alert">Período inválido</p>
+        ) : intervaloSelecionado && dadosFiltrados.length === 0 ? (
+          <p>Nenhuma linha encontrada para este período.</p>
+        ) : (
+          <BudgetTable dadosDeOrçamentoInseridos={dadosFiltrados} aoRemover={removerLinha} />
+        )}
+        <BudgetForm onAdd={adicionarLinha} periodo={dataInicialFiltro} onPeriodoChange={setDataInicialFiltro} />
+        <BudgetStatsDashboard budgetData={dadosFiltrados} />
+      </section>
     </main>
   )
 }
