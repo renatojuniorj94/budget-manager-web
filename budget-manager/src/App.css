@@ -3,3 +3,13 @@
 * {
     margin: 0px;
 }
+
+main {
+    display: flex;
+    min-height: 100vh;
+}
+
+.conteudo-principal {
+    flex: 1;
+    min-width: 0;
+}
