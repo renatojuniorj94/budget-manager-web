@@ -2,3 +2,7 @@
     display: grid;
     grid-template-columns: repeat(12, 1fr);
 }
+
+h1, p {
+    grid-column: 3 / span 4;
+}
