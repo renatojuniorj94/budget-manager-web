@@ -2,14 +2,11 @@
 
 .sidebar {
     background: #171a24;
-    /* display: grid;
-    grid-template-columns: 250px 1fr;
-    min-height: 100dvh;
-    width: 248px; */
-
     display: flex;
     flex-direction: column;
-    /* min-height: 300dvh;*/
+    flex: 0 0 248px;
+    box-sizing: border-box;
+    min-height: 100vh;
     padding: 32px;
     width: 248px;
 }
