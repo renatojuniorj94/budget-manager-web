@@ -38,7 +38,9 @@ footer p strong {
     color: white;
 }
 
-footer p small, span {
+
+/* Afeta apenas se forem filhos DIRETOS do footer */
+footer > :is(p, small, span) {
     color: #a6aab8;
 }
 
