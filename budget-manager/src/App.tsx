@@ -3,7 +3,7 @@ import SideMenu from './components/SideMenu';
 import BudgetHeader from './components/BudgetHeader';
 import BudgetTable from "./components/BudgetTable"
 import BudgetForm from './components/BudgetForm';
-import BudgetStatsDashboard from './components/BudgetStatsDashboard';
+import BudgetSummary from './components/BudgetSummary';
 import BudgetFilter from './components/BudgetFilter';
 
 import './App.css'
@@ -66,7 +66,7 @@ function App() {
           <BudgetTable dadosDeOrçamentoInseridos={dadosFiltrados} aoRemover={removerLinha} />
         )}
         <BudgetForm onAdd={adicionarLinha} periodo={dataInicialFiltro} onPeriodoChange={setDataInicialFiltro} />
-        <BudgetStatsDashboard budgetData={dadosFiltrados} />
+        <BudgetSummary budgetData={dadosFiltrados} />
       </section>
     </main>
   )
