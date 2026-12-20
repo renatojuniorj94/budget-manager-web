@@ -1,6 +1,7 @@
 .cabecalho {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
+    margin-bottom: 40px;
 }
 
 h1, p {
@@ -9,5 +10,6 @@ h1, p {
 
 .export {
     grid-column: 9 / span 1;
-    background-color: #6044C7;
+    color: white;
+    background-color: #6044c7da;
 }
