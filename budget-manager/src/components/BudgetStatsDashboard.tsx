@@ -10,6 +10,13 @@ type BudgetStatsDashboardProps = {
 }
 
 function BudgetStatsDashboard({ dados }: BudgetStatsDashboardProps) {
+
+    const ganhos = dados.filter((row) => row.tipo === 'Receita').reduce((sum: number, row) => sum + row.quantidade, 0);
+
+    const despesas = dados.filter((row) => row.tipo !== 'Receita').reduce((sum: number, row) => sum + row.quantidade, 0);
+
+    const saldo = ganhos - despesas;
+    
     return (
         <article>
             <span>Total disponível</span>
