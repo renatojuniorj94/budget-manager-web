@@ -4,6 +4,11 @@ type BudgetRow = {
     tipo: string;
     quantidade: number;
 }
+
+type BudgetStatsDashboardProps = {
+    dados: BudgetRow[];
+}
+
 function BudgetStatsDashboard({ dados }: BudgetStatsDashboardProps) {
     return (
         <article>
