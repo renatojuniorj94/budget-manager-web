@@ -58,7 +58,7 @@ function App() {
       <SideMenu />
       <section className="conteudo-principal">
         <BudgetHeader />
-        <BudgetStatsDashboard />
+        <BudgetStatsDashboard dados={dadosFiltrados} />
         <BudgetFilter aoFiltrar={filtrarPorPeriodo}/>
         {intervaloInvalido ? (
           <p role="alert">Período inválido</p>
