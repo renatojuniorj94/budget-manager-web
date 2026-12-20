@@ -20,6 +20,8 @@ function BudgetStatsDashboard({ dados }: BudgetStatsDashboardProps) {
     return (
         <article>
             <span>Total disponível</span>
+            <span>◒</span>
+            <span>{moedaLocal.format(saldo)}</span>
         </article>
     )
 }
