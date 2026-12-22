@@ -16,13 +16,29 @@ function BudgetStatsDashboard({ dados }: BudgetStatsDashboardProps) {
     const despesas = dados.filter((row) => row.tipo !== 'Receita').reduce((sum: number, row) => sum + row.quantidade, 0);
 
     const saldo = ganhos - despesas;
-    
+
     return (
-        <article>
-            <span>Total disponível</span>
-            <span>◒</span>
-            <span>{moedaLocal.format(saldo)}</span>
-        </article>
+
+        <section className="dashboard">
+            <article className="total">
+                <span>Total disponível</span>
+                <span>◒</span>
+                <span>{moedaLocal.format(saldo)}</span>
+                <small>{saldo >= 0 ? 'Saldo positivo no período' : 'Atenção ao saldo negativo'}</small>
+            </article>
+            <article className="receitas">
+                <span>Receitas</span>
+                <span>↗</span>
+                <span>{moedaLocal.format(ganhos)}</span>
+                <small>Entradas registradas</small>
+            </article>
+            <article className="gastos">
+                <span>Gastos</span>
+                <span>↘</span>
+                <span>{moedaLocal.format(despesas)}</span>
+                <small>{(despesas / 100) * 10}% das receitas utilizadas</small>
+            </article>
+        </section>
     )
 }
 
