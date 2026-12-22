@@ -1,6 +1,7 @@
 .dashboard{
     display: grid;
-    
+    grid-template-columns: repeat(12, 1fr);
+    border: 1px solid black;
 }
 
 .total {
