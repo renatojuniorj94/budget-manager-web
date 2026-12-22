@@ -18,4 +18,6 @@
 
 .gastos {
     display: flex;
+    flex-direction: column;
+    grid-column: 8 / span 2;
 }
