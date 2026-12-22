@@ -1,3 +1,5 @@
+import '../style/BudgetStatsDashboard.css'
+
 const moedaLocal = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
 
 type BudgetRow = {
