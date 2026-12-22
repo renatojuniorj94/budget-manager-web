@@ -1,0 +1,17 @@
+.dashboard{
+    display: grid;
+    
+}
+
+.total {
+    display: flex;
+    grid-column: 3 / 4;
+}
+
+.receitas {
+    display: flex;
+}
+
+.gastos {
+    display: flex;
+}
