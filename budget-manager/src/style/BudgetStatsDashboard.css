@@ -12,6 +12,8 @@
 
 .receitas {
     display: flex;
+    flex-direction: column;
+    grid-column: 6 / span 2;
 }
 
 .gastos {
