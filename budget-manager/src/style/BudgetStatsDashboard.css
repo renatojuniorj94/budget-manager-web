@@ -6,7 +6,8 @@
 
 .total {
     display: flex;
-    grid-column: 3 / 4;
+    flex-direction: column;
+    grid-column: 3 / span 3;
 }
 
 .receitas {
