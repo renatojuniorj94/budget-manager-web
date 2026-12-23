@@ -23,9 +23,11 @@ function BudgetStatsDashboard({ dados }: BudgetStatsDashboardProps) {
 
         <section className="dashboard">
             <article className="total">
-                <span>Total disponível</span>
-                <span>◒</span>
-                <span>{moedaLocal.format(saldo)}</span>
+                <div className='stat-header'>
+                    <span>Total disponível</span>
+                    <span className='circle-icon'>◒</span>
+                </div>
+                <span className='saldo'>{moedaLocal.format(saldo)}</span>
                 <small>{saldo >= 0 ? 'Saldo positivo no período' : 'Atenção ao saldo negativo'}</small>
             </article>
             <article className="receitas">
