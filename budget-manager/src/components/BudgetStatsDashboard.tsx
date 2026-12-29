@@ -19,6 +19,14 @@ function BudgetStatsDashboard({ dados }: BudgetStatsDashboardProps) {
 
     const saldo = ganhos - despesas;
 
+    const porcentagem = ganhos > 0
+        ? Math.min(100, Math.round((despesas / ganhos) * 100))
+        : despesas > 0 ? 100 : 0;
+
+    const percentualDisponivel = ganhos > 0
+        ? Math.max(0, Math.min(100, (saldo / ganhos) * 100))
+        : 0;
+
     return (
 
         <section className="dashboard">
@@ -29,6 +37,7 @@ function BudgetStatsDashboard({ dados }: BudgetStatsDashboardProps) {
                 </div>
                 <span className='saldo'>{moedaLocal.format(saldo)}</span>
                 <small>{saldo >= 0 ? 'Saldo positivo no período' : 'Atenção ao saldo negativo'}</small>
+                <div className='progresso'><span style={{ width: `${percentualDisponivel}%` }} /></div>
             </article>
             <article className="receitas">
                 <div className='stat-header'>
@@ -44,7 +53,7 @@ function BudgetStatsDashboard({ dados }: BudgetStatsDashboardProps) {
                     <span className='sinal-negativo'>↘</span>
                 </div>
                 <span className='saldo'>{moedaLocal.format(despesas)}</span>
-                <small>{(despesas / 100) * 10}% das receitas utilizadas</small>
+                <small>{porcentagem}% das receitas utilizadas</small>
             </article>
         </section>
     )

@@ -37,6 +37,21 @@
     font-size: 25px;
 }
 
+.progresso {
+    background: #5e45c4;
+    border-radius: 5px;
+    height: 5px;
+    margin-top: 17px;
+    overflow: hidden;
+}
+
+.progresso > span {
+    display: block;
+    background: white;
+    border-radius: inherit;
+    height: 100%;
+}
+
 .receitas {
     display: flex;
     flex-direction: column;
