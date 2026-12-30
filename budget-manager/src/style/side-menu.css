@@ -13,6 +13,7 @@
 
 .logomarca {
     color: white;
+    font-family: var(--fonte-principal);
 }
 
 nav {

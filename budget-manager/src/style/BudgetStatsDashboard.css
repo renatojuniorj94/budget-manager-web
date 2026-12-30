@@ -37,6 +37,10 @@
     font-size: 25px;
 }
 
+span.saldo {
+    font-family: var(--fonte-principal);
+}
+
 .progresso {
     background: #5e45c4;
     border-radius: 5px;

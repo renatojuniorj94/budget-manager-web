@@ -1,6 +1,13 @@
 @charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz@9..40&family=Nunito:ital,wght@0,700;1,700&display=swap');
+
+:root {
+    --fonte-principal: "Nunito", sans-serif;
+    --fonte-secundaria: "DM Sans", sans-serif;
+}
 
 * {
+    font-family: var(--fonte-secundaria);
     margin: 0px;
 }
 

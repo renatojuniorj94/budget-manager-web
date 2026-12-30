@@ -8,6 +8,10 @@ h1, p {
     grid-column: 3 / span 4;
 }
 
+h1 {
+    font-family: var(--fonte-principal);
+}
+
 .export {
     grid-column: 9 / span 1;
     color: white;
