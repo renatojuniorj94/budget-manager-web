@@ -24,4 +24,6 @@ main {
 
 .orcamento-resumo {
     background-color: #FFFFFF;
+    border: 1px solid #ececf0;
+    border-radius: 10px;
 }
