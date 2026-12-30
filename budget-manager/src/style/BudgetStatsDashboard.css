@@ -1,6 +1,7 @@
 .dashboard{
     display: grid;
     grid-template-columns: repeat(12, 1fr);
+    margin-bottom: 30px;
 }
 
 .total {
@@ -60,6 +61,7 @@ span.saldo {
     display: flex;
     flex-direction: column;
     grid-column: 6 / span 2;
+    background-color: #FFFFFF;
     border: 1px solid #ececf0;
     padding: 10px;
     margin-right: 10px;
@@ -82,6 +84,7 @@ span.saldo {
     display: flex;
     flex-direction: column;
     grid-column: 8 / span 2;
+    background-color: #FFFFFF;
     border: 1px solid #ececf0;
     padding: 10px;
     border-radius: 10px;
