@@ -59,16 +59,18 @@ function App() {
       <section className="conteudo-principal">
         <BudgetHeader />
         <BudgetStatsDashboard dados={dadosFiltrados} />
-        <BudgetFilter aoFiltrar={filtrarPorPeriodo}/>
-        {intervaloInvalido ? (
-          <p role="alert">Período inválido</p>
-        ) : intervaloSelecionado && dadosFiltrados.length === 0 ? (
-          <p>Nenhuma linha encontrada para este período.</p>
-        ) : (
-          <BudgetTable dadosDeOrçamentoInseridos={dadosFiltrados} aoRemover={removerLinha} />
-        )}
-        <BudgetForm onAdd={adicionarLinha} periodo={dataInicialFiltro} onPeriodoChange={setDataInicialFiltro} />
-        <BudgetSummary budgetData={dadosFiltrados} />
+        <div className='orcamento-resumo'>
+          <BudgetFilter aoFiltrar={filtrarPorPeriodo}/>
+          {intervaloInvalido ? (
+            <p role="alert">Período inválido</p>
+          ) : intervaloSelecionado && dadosFiltrados.length === 0 ? (
+            <p>Nenhuma linha encontrada para este período.</p>
+          ) : (
+            <BudgetTable dadosDeOrçamentoInseridos={dadosFiltrados} aoRemover={removerLinha} />
+          )}
+          <BudgetForm onAdd={adicionarLinha} periodo={dataInicialFiltro} onPeriodoChange={setDataInicialFiltro} />
+          <BudgetSummary budgetData={dadosFiltrados} />
+        </div>
       </section>
     </main>
   )
