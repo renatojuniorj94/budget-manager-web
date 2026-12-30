@@ -14,9 +14,14 @@
 main {
     display: flex;
     min-height: 100vh;
+    background-color: #f7f8fa;
 }
 
 .conteudo-principal {
     flex: 1;
     min-width: 0;
+}
+
+.orcamento-resumo {
+    background-color: #FFFFFF;
 }
