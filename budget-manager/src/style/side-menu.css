@@ -27,21 +27,14 @@ nav a {
 }
 
 footer {
-    display: grid;
-    gap: 5px;
     padding: 17px 15px;
     background-color: #242837;
     border: 1px solid #343849;
     border-radius: 10px;
 }
 
-footer p strong {
-    color: white;
-}
-
-
 /* Afeta apenas se forem filhos DIRETOS do footer */
-footer > :is(p, small, span) {
+footer > :is(p, span) {
     color: #a6aab8;
 }
 

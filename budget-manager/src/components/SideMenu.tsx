@@ -11,9 +11,7 @@ function SideMenu() {
             </nav>
 
             <footer>
-                <p><strong>Organize sua vida</strong></p>
-                <p><small>Pequenos hábitos fazem uma grande diferença.</small></p>
-                <span>Budget Manager · 2026</span>
+                <span>Gerenciador de orçamento · 2026</span>
             </footer>
 
         </aside>
