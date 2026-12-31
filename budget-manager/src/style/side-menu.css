@@ -27,10 +27,14 @@ nav a {
 }
 
 footer {
+    position: fixed;
+    align-self: center;
+    bottom: 20px;
     padding: 17px 15px;
     background-color: #242837;
     border: 1px solid #343849;
     border-radius: 10px;
+    font-size: 10px;
 }
 
 /* Afeta apenas se forem filhos DIRETOS do footer */
